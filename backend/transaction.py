@@ -45,3 +45,22 @@ class Transaction:
         })
 
         return list(transaction)
+
+
+    def  update(self,transition_id,update_date):
+
+        result = self.collection.update_one({
+            "_id" : transition_id },
+            { "$set" : update_date}
+        )
+
+        return result
+
+
+    def delete_Transaction(self, tranasction_id):
+
+        transaction = self.collection.delete({
+            "_id" : tranasction_id
+        })
+
+        return transaction.deleted_count
