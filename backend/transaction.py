@@ -47,11 +47,11 @@ class Transaction:
         return list(transaction)
 
 
-    def  update(self,transition_id,update_date):
+    def  update(self,transition_id,update_data):
 
         result = self.collection.update_one({
             "_id" : transition_id },
-            { "$set" : update_date}
+            { "$set" : update_data}
         )
 
         return result
@@ -59,7 +59,7 @@ class Transaction:
 
     def delete_Transaction(self, tranasction_id):
 
-        transaction = self.collection.delete({
+        transaction = self.collection.delete_one({
             "_id" : tranasction_id
         })
 
